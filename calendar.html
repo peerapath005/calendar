@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ปฏิทินกิจกรรม | วท.นางรอง</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body data-page="calendar" hidden>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="logo small">NRC</div>
+      <div>
+        <strong>ปฏิทินกิจกรรม</strong>
+        <span>วิทยาลัยเทคนิคนางรอง</span>
+      </div>
+    </div>
+    <div class="topbar-user">
+      <span id="userInfo"></span>
+      <button id="logoutBtn" class="btn btn-ghost">ออกจากระบบ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats" id="stats" aria-label="สรุปจำนวนกิจกรรมประจำเดือน"></section>
+
+    <section class="toolbar">
+      <div class="month-nav">
+        <button id="prevBtn" class="btn btn-icon" aria-label="เดือนก่อนหน้า">&#8249;</button>
+        <h2 id="monthTitle"></h2>
+        <button id="nextBtn" class="btn btn-icon" aria-label="เดือนถัดไป">&#8250;</button>
+        <button id="todayBtn" class="btn btn-outline">วันนี้</button>
+      </div>
+      <div class="toolbar-right">
+        <select id="statusFilter" aria-label="กรองตามสถานะ">
+          <option value="all">ทุกสถานะ</option>
+          <option value="planned">กำหนดการ</option>
+          <option value="ongoing">กำลังดำเนินการ</option>
+          <option value="completed">เสร็จสิ้น</option>
+          <option value="cancelled">ยกเลิก</option>
+        </select>
+        <button id="addBtn" class="btn btn-primary" hidden>+ เพิ่มกิจกรรม</button>
+      </div>
+    </section>
+
+    <div id="pageMessage" class="message" hidden></div>
+
+    <section class="calendar" aria-label="ตารางปฏิทิน">
+      <div class="weekdays" id="weekdays"></div>
+      <div class="days" id="days"></div>
+    </section>
+
+    <section class="event-list">
+      <h3>รายการกิจกรรมประจำเดือน</h3>
+      <div id="eventList"></div>
+    </section>
+  </main>
+
+  <dialog id="detailDialog">
+    <div class="dialog-body" id="detailBody"></div>
+    <div class="dialog-actions">
+      <button id="editBtn" class="btn btn-outline" hidden>แก้ไข</button>
+      <button id="deleteBtn" class="btn btn-danger" hidden>ลบ</button>
+      <button id="closeDetail" class="btn btn-primary">ปิด</button>
+    </div>
+  </dialog>
+
+  <dialog id="formDialog">
+    <form id="eventForm" class="dialog-body" novalidate>
+      <h3 id="formTitle">เพิ่มกิจกรรม</h3>
+      <input type="hidden" id="eventId" />
+
+      <label for="evTitle">ชื่อกิจกรรม</label>
+      <input type="text" id="evTitle" required />
+
+      <label for="evDesc">รายละเอียด</label>
+      <textarea id="evDesc" rows="3"></textarea>
+
+      <label for="evLocation">สถานที่</label>
+      <input type="text" id="evLocation" />
+
+      <div class="row">
+        <div><label for="evStartDate">วันที่เริ่ม</label><input type="date" id="evStartDate" required /></div>
+        <div><label for="evEndDate">วันที่สิ้นสุด</label><input type="date" id="evEndDate" required /></div>
+      </div>
+      <div class="row">
+        <div><label for="evStartTime">เวลาเริ่ม</label><input type="time" id="evStartTime" /></div>
+        <div><label for="evEndTime">เวลาสิ้นสุด</label><input type="time" id="evEndTime" /></div>
+      </div>
+
+      <label for="evStatus">สถานะ</label>
+      <select id="evStatus">
+        <option value="planned">กำหนดการ</option>
+        <option value="ongoing">กำลังดำเนินการ</option>
+        <option value="completed">เสร็จสิ้น</option>
+        <option value="cancelled">ยกเลิก</option>
+      </select>
+
+      <div id="formMessage" class="message" hidden></div>
+      <div class="dialog-actions">
+        <button type="button" id="cancelForm" class="btn btn-outline">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary">บันทึก</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

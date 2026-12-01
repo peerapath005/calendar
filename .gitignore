@@ -1,0 +1,14 @@
+# ไฟล์ความลับ
+.env
+.env.*
+!.env.example
+
+# Dependencies และไฟล์ build
+node_modules/
+dist/
+
+# ไฟล์ระบบ
+.DS_Store
+Thumbs.db
+*.log
+.vscode/

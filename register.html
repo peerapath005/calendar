@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สมัครสมาชิก | ปฏิทินกิจกรรม วท.นางรอง</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body data-page="register" class="auth-body">
+  <main class="auth-card">
+    <div class="brand">
+      <div class="logo">NRC</div>
+      <h1>ปฏิทินกิจกรรม</h1>
+      <p>วิทยาลัยเทคนิคนางรอง</p>
+    </div>
+
+    <h2>สมัครสมาชิก</h2>
+    <p class="hint">สำหรับนักเรียน นักศึกษา และบุคลากรของวิทยาลัย</p>
+    <div id="message" class="message" hidden></div>
+
+    <form id="registerForm" novalidate>
+      <label for="fullName">ชื่อ-นามสกุล</label>
+      <input type="text" id="fullName" placeholder="เช่น สมชาย ใจดี" required />
+
+      <label for="userType">ประเภทผู้ใช้งาน</label>
+      <select id="userType" required>
+        <option value="">-- เลือกประเภท --</option>
+        <option value="student">นักเรียน</option>
+        <option value="college_student">นักศึกษา</option>
+        <option value="staff">บุคลากร</option>
+      </select>
+
+      <label for="idNumber">รหัสประจำตัว</label>
+      <input type="text" id="idNumber" placeholder="รหัสนักเรียน/นักศึกษา/บุคลากร" required />
+
+      <label for="email">อีเมล</label>
+      <input type="email" id="email" placeholder="example@email.com" required autocomplete="email" />
+
+      <label for="password">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</label>
+      <div class="pw-wrap">
+        <input type="password" id="password" required minlength="6" autocomplete="new-password" />
+        <button type="button" class="pw-toggle" aria-label="แสดงหรือซ่อนรหัสผ่าน">แสดง</button>
+      </div>
+
+      <label for="confirmPassword">ยืนยันรหัสผ่าน</label>
+      <input type="password" id="confirmPassword" required autocomplete="new-password" />
+
+      <button type="submit" class="btn btn-primary" id="submitBtn">สมัครสมาชิก</button>
+    </form>
+
+    <p class="switch">มีบัญชีอยู่แล้ว? <a href="index.html">เข้าสู่ระบบ</a></p>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
