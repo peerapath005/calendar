@@ -2,8 +2,7 @@ import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
 export default defineConfig({
-  // ให้ Vite อ่านตัวแปรที่ขึ้นต้นด้วย SUPABASE_ จากไฟล์ .env
-  // ใช้เฉพาะ anon key เท่านั้น ห้ามใส่ service_role key
+  base: process.env.BASE_PATH || '/',
   envPrefix: 'SUPABASE_',
   build: {
     rollupOptions: {
